@@ -35,7 +35,7 @@ libraryDependencies ++= Seq(
   "org.playframework.anorm" %% "anorm" % "3.1.0",
   "org.playframework" %% "play-specs2" % playVersion % "test",
   "org.specs2" %% "specs2-scalacheck" % "4.23.0" % "test",
-  "org.postgresql" % "postgresql" % "42.7.14" % "test",
+  "org.postgresql" % "postgresql" % "42.7.15" % "test",
   // plexus-utils 4 moved its xml classes here; maven-model under play-test still needs them.
   "org.codehaus.plexus" % "plexus-xml" % "3.1.1" % "test"
 )

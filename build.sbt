@@ -27,13 +27,16 @@ val playVersion = "3.0.12"
 
 libraryDependencies ++= Seq(
   "nl.surfnet.bod" % "bod-nsi" % "3.0.1",
+  "com.google.guava" % "guava" % "33.8.0-jre",
   "org.glassfish.jaxb" % "jaxb-runtime" % "4.0.9",
   "org.scala-lang.modules" %% "scala-xml" % "2.5.0",
   "org.playframework" %% "play" % playVersion,
   "org.playframework" %% "play-jdbc" % playVersion,
   "org.playframework" %% "play-json" % "3.0.6",
   "org.playframework.anorm" %% "anorm" % "3.1.0",
-  "org.playframework" %% "play-specs2" % playVersion % "test",
+  // Play's test helpers load HtmlUnitDriver, but these tests do not use its WebSocket client.
+  ("org.playframework" %% "play-specs2" % playVersion % "test")
+    .exclude("org.eclipse.jetty.websocket", "websocket-client"),
   "org.specs2" %% "specs2-scalacheck" % "4.23.0" % "test",
   "org.postgresql" % "postgresql" % "42.7.15" % "test",
   // plexus-utils 4 moved its xml classes here; maven-model under play-test still needs them.
@@ -62,17 +65,7 @@ dependencyOverrides ++= Seq(
   "org.jline" % "jline-terminal" % "3.30.17",
   "org.jline" % "jline-terminal-jni" % "3.30.17",
   "org.jline" % "jline-native" % "3.30.17",
-  // Selenium/HtmlUnit test-only deps (via play-test's WithBrowser helper, unused by this
-  // library): opentelemetry-api and jetty-http can move within their own line without
-  // disturbing the selenium-api version htmlunit-driver 4.13.0 was built against.
-  "io.opentelemetry" % "opentelemetry-api" % "1.68.0",
-  "org.eclipse.jetty" % "jetty-http" % "9.4.58.v20250814",
-  "org.eclipse.jetty" % "jetty-client" % "9.4.58.v20250814",
-  "org.eclipse.jetty" % "jetty-io" % "9.4.58.v20250814",
-  "org.eclipse.jetty" % "jetty-util" % "9.4.58.v20250814",
-  "org.eclipse.jetty.websocket" % "websocket-api" % "9.4.58.v20250814",
-  "org.eclipse.jetty.websocket" % "websocket-client" % "9.4.58.v20250814",
-  "org.eclipse.jetty.websocket" % "websocket-common" % "9.4.58.v20250814"
+  "io.opentelemetry" % "opentelemetry-api" % "1.68.0"
 )
 
 resolvers += Resolver.typesafeRepo("releases")

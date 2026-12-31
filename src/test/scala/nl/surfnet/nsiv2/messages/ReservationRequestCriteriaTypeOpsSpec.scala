@@ -7,6 +7,7 @@ import org.ogf.schemas.nsi._2013._12.connection.types.{
   ReservationConfirmCriteriaType,
   ReservationRequestCriteriaType
 }
+import org.ogf.schemas.nsi._2013._12.services.types.ClusionType
 
 class ReservationRequestCriteriaTypeOpsSpec
     extends org.specs2.mutable.Specification
@@ -23,6 +24,17 @@ class ReservationRequestCriteriaTypeOpsSpec
             .get
           service.getSourceSTP must_== source.toString
           service.getDestSTP must_== dest.toString
+      }
+
+      "preserve inclusion and exclusion constraints" in prop {
+        (request: ReservationRequestCriteriaType) =>
+          val requested = request.pointToPointService.get
+            .withInclusion(new ClusionType().withType("test").withEq("A"))
+            .withExclusion(new ClusionType().withType("test").withEq("B", "C"))
+
+          val initial = request.toInitialConfirmCriteria("A", "B").get.pointToPointService.get
+          initial.getInclusion must_== requested.getInclusion
+          initial.getExclusion must_== requested.getExclusion
       }
 
       "use specified schedule" in prop { (request: ReservationRequestCriteriaType) =>
@@ -67,6 +79,16 @@ class ReservationRequestCriteriaTypeOpsSpec
             modified.getSourceSTP must_== committed.getSourceSTP
             modified.getDestSTP must_== committed.getDestSTP
         }
+      }
+
+      "keep constraints from the committed service" in prop {
+        (request: ReservationRequestCriteriaType, confirm: ReservationConfirmCriteriaType) =>
+          val committed = confirm.pointToPointService.get
+            .withExclusion(new ClusionType().withType("test").withEq("A"))
+            .withExclusion(new ClusionType().withType("test").withEq("B"))
+
+          val modified = request.toModifiedConfirmCriteria(confirm).get.pointToPointService.get
+          modified.getExclusion must_== committed.getExclusion
       }
 
       "version" >> {

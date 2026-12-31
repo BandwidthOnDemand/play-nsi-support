@@ -38,6 +38,8 @@ given ShallowCopyable[P2PServiceBaseType] with
         .withDestSTP(a.getDestSTP)
         .withDirectionality(a.getDirectionality)
         .withEro(a.getEro)
+        .withExclusion(a.getExclusion)
+        .withInclusion(a.getInclusion)
         .withParameter(a.getParameter)
         .withSourceSTP(a.getSourceSTP)
         .withSymmetricPath(a.isSymmetricPath)
